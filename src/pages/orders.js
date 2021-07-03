@@ -13,7 +13,7 @@ function Orders() {
 
   if (error) {
     orders = [];
-    alert(error);
+    //alert(error);
     console.error(error);
   }
 
@@ -29,7 +29,7 @@ function Orders() {
           </h1>
           {session ? (
             <>
-              <h2 className="font-medium text-lg  my-2 text-green-500">
+              <h2 className="font-medium text-lg  my-2 text-blue-light">
                 {orders ? (
                   <>
                     <span className="font-semibold text-xl mr-2">
@@ -45,14 +45,22 @@ function Orders() {
                 orders.length ? (
                   <div className="mt-5 space-y-6">
                     {orders.map(
-                      ({ _id, id, amount_total, items, timestamp }) => (
+                      ({
+                        _id,
+                        id,
+                        amount_total,
+                        items,
+                        timestamp,
+                        order_status,
+                      }) => (
                         <Order
-                          key={`order${_id}`}
+                          key={`order-${_id}`}
                           id={id}
                           _id={_id}
                           amount_total={amount_total / 100}
                           timestamp={timestamp}
                           items={items}
+                          status={order_status?.current?.status}
                         />
                       )
                     )}
